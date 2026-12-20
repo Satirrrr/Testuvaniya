@@ -47,7 +47,12 @@ public class RemoveFromCartSteps
     public void WhenTheUserRemovesOnTheCartPage(string product) => _cartPage.RemoveItem(product);
 
     [When(@"the user removes ""(.*)"" on the products page")]
-    public void WhenTheUserRemovesOnTheProductsPage(string product) => _inventoryPage.RemoveFromCart(product);
+    public void WhenTheUserRemovesOnTheProductsPage(string product)
+    {
+        Assert.That(_inventoryPage.IsRemoveButtonDisplayed(product), Is.True,
+            $"The 'Remove' button for '{product}' did not appear after adding it to the cart (known problem_user defect)");
+        _inventoryPage.RemoveFromCart(product);
+    }
 
     // ---------- Then ----------
 

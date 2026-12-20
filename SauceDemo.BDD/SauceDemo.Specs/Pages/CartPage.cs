@@ -13,7 +13,15 @@ public class CartPage : BasePage
 
     private static By RemoveButton(string product) => By.Id($"remove-{ToSlug(product)}");
 
-    public bool IsOpened() => WaitVisible(Title).Text == "Your Cart";
+    /// <summary>
+    /// Waits for the real navigation to /cart.html. The "title" locator also exists on the
+    /// Products page, so checking only the text right after the click is a race condition.
+    /// </summary>
+    public bool IsOpened()
+    {
+        try { return Wait.Until(d => d.Url.Contains("/cart.html") && d.FindElement(Title).Text == "Your Cart"); }
+        catch (WebDriverTimeoutException) { return false; }
+    }
 
     public void RemoveItem(string product) => Click(RemoveButton(product));
 
